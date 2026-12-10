@@ -2,41 +2,41 @@ TITLE ExoCcycleGeo generated speciation input using core10.dat
 
 SOLUTION 1 Planetary ocean surface waters (PHREEQC v3 manual p. 282)
 
-	pH 	 	9.80069 charge
+	pH 	 	9.9087 charge
 	temp 	 	0.01
-	pressure 	0.747124
-	pe 	 	-6.68777
+	pressure 	2.11523
+	pe 	 	-6.75961
 # Mass of Earth’s atmosphere: 5.1480e18 kg
 # Mean molecular mass of Earth’s atmosphere: 29 g mol -1
 # Moles of air in Earth’s atmosphere: 1.775e20 mol
 # Mass of Earth’s oceans: 1.4e21 kg (/(1-L): water-world)
 # Mass of ocean per mole of air: 7.9 kg
-	-water 	 	132.688
+	-water 	 	0.235803
 	units		mol/kgw
-	Ca 		6.09994e-06 mol/kgw
-	Mg 		3.45543e-07 mol/kgw
-	Na 		0.235421 mol/kgw
+	Ca 		5.87464e-06 mol/kgw
+	Mg 		3.22102e-07 mol/kgw
+	Na 		0.972279 mol/kgw
 #	K		0.01021      # 399.1e-6/(39.0983/1000)
-	Fe 		1.27043e-08 mol/kgw
-	Si 		0.000116419 mol/kgw
-	Cl 		0 mol/kgw
-	S(6) 		4.58348e-08 mol/kgw
-	C(4) 		0.219314 mol/kgw
-	Ntg 		0.000388046 mol/kgw
+	Fe 		5.49725e-12 mol/kgw
+	Si 		0.000406666 mol/kgw
+	Cl 		0.251875 mol/kgw
+	S(6) 		5.47339e-06 mol/kgw
+	C(4) 		0.569072 mol/kgw
+	Ntg 		0.00033088 mol/kgw
 	O(0) 		0 mol/kgw
 
 GAS_PHASE 1 Atmosphere, no rock
 
 	-fixed_volume
 	temp 	 	0.01
-	pressure 	0.747124
-	volume 		26.7901
+	pressure 	2.11523
+	volume 		9.04894
 	# partial pressures (atm = 1.01325 bar)
-	Ntg(g) 		0.38861
+	Ntg(g) 		0.38968
 	O2(g) 		0
-	CO2(g) 		3.48703e-11
-	CH4(g) 		0.35352
-	H2O(g) 		0.00499443
+	CO2(g) 		1.10158e-11
+	CH4(g) 		1.72066
+	H2O(g) 		0.00489362
 
 SELECTED_OUTPUT 1
 	

@@ -32,7 +32,7 @@ ExoCcycleGeo v20.x Input File
 | Initial Atmosphere Mixing Ratios |||||||||||||||||||||||||||||
 |-----------------------------------------------|--------------|
 | CO2 (pre-industrial Earth 280e-6)             | 0.2          | 0.2
-| CH4 (modern 1e-6)                             | 1e-3         | 1 to 3e-3
+| CH4 (modern 1e-6)                             | 0            | 1 to 3e-3
 | O2  (modern Earth 0.2)                        | 1e-7         | 1e-7
 | N2  (modern Earth 0.79)                       | 0.79         | 0.79
 | H2O                                           | 0.01         | 0.01

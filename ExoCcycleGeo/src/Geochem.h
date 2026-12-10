@@ -335,10 +335,10 @@ int AqueousChem (char path[1024], char filename[64], double T, double *P, double
 	if (strcmp(filename, "io/OceanDiss.txt") == 0) {
 		(*pH) = simdata[0][1];
 		(*pe) = simdata[0][2];
-		(*nAir) = simdata[0][1005]*nAir0;
+		// (*nAir) = simdata[0][1005]*nAir0;
 		(*P) = simdata[0][1004]*atm2bar;
-		(*V) = simdata[0][1006]/1000.0*nAir0;
-		(*mass_w) = simdata[0][5]*nAir0;
+		// (*V) = simdata[0][1006]/1000.0*nAir0;
+		// (*mass_w) = simdata[0][5]*nAir0;
 		(*xaq)[0] = simdata[0][39];             // C(4), i.e. dissolved CO2 and carbonate
 		(*xaq)[1] = simdata[0][37];             // C(-4), i.e. dissolved methane
 		(*xaq)[2] = simdata[0][66];             // O(0)

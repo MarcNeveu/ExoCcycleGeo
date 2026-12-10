@@ -58,7 +58,7 @@ int main(int argc, char *argv[]) {
 	double m_p = 0.0;                  // Planet mass (kg)
 	double Fe_FeMg = 0.0;			   // Fe/(Fe+Mg) ratio (mol mol-1)
 	double Mg_Si = 0.0;                // Bulk Mg/Si ratio (mol mol-1)
-	double FeO_Fe = 0.0;               // Bulk FeO/Fe ratio (mol mol-1)
+	double FeO_Fe = 0.0;               // Bulk FeO/(total Fe) ratio (mol mol-1)
 	double C_OH = 1000.0;        	   // ppm H/Si in the mantle (Korenaga & Karato 2008, citing Hirth & Kohlstedt 1996)
     double magmaCmassfrac = 0.0;       // Mass fraction of C in magmas. Default 0.004 = 0.4±0.25% H2O and CO2 in MORB and OIB parent magmas (Jones et al. 2018; HArtley et al. 2014; Hekinian et al. 2000; Gerlach & Graeber 1985; Anderson 1995)
 	int radionuclides = 0;             // 0 = Custom (LK07 lo), 1 = High (TS02), 2 = Intermediate (R91), 3 = Low (LK07), default = Intermediate (McDS95)
@@ -224,7 +224,7 @@ int main(int argc, char *argv[]) {
 	WetOlDiff[3] = 1.0;                // Stress exponent
 	WetOlDiff[4] = 2.56;               // Grain size exponent, default 2.56±0.24
 	WetOlDiff[5] = 1.93;               // Water content exponent, default 1.93±0.07
-	WetOlDiff[6] = -120.0e3;           // Activation energy dependence on Fe/(Fe+Mg) (Zhao et al. 2009 by analogy with dislocation creep)
+	WetOlDiff[6] = -120.0e3;           // Activation energy dependence on Fe/(Fe+Mg) (J mol-1) (Zhao et al. 2009 by analogy with dislocation creep)
 	WetOlDiff[7] = 0.5;                // Fe/(Fe+Mg) exponent (Zhao et al. 2009  by analogy with dislocation creep)
 
 //	double DryOlDisl[nParamFlowLaw];   // Dry dislocation creep flow law (Korenaga & Karato 2008, applicable for Fe/(Mg+Fe) = 0.1, modified for Fe content by Zhao et al. (2009))
@@ -244,7 +244,7 @@ int main(int argc, char *argv[]) {
 	WetOlDisl[3] = 3.60;               // Stress exponent, default 3.60±0.24
 	WetOlDisl[4] = 0.0;                // Grain size exponent
 	WetOlDisl[5] = 1.95;               // Water content exponent, default 1.95±0.05
-	WetOlDisl[6] = -120.0e3;           // Activation energy dependence on Fe/(Fe+Mg) (Zhao et al. 2009)
+	WetOlDisl[6] = -120.0e3;           // Activation energy dependence on Fe/(Fe+Mg) (J mol-1) (Zhao et al. 2009)
 	WetOlDisl[7] = 0.5;                // Fe/(Fe+Mg) exponent (Zhao et al. 2009)
 
 	double flowLawDiff[nParamFlowLaw];
@@ -381,7 +381,7 @@ int main(int argc, char *argv[]) {
 	m_p = input[i]*mEarth; i++;
 	Fe_FeMg = input[i]; i++;             // Fe/Mg, to be converted into Fe/(Fe+Mg) ratio
 	Mg_Si = input[i]; i++;               // Mg/Si, to be converted into pyroxene/(pyroxene + olivine)
-	FeO_Fe = input[i]; i++;              // FeO/Fe, to be converted into core mass
+	FeO_Fe = input[i]; i++;              // FeO/(total Fe), to be converted into core mass
 	C_OH = input[i]; i++;                // Mantle H2O (ppm by mass)
 	magmaCmassfrac = input[i]; i++;      // Mass fraction of C in magmas; range 0.03-1 wt.%, higher than mass fraction of C in upper mantle, which is 350 ppm; range 115-670 ppm (Aiuppa et al. 2021)
 	radionuclides = (int) input[i]; i++; // 0 = Custom (LK07 lo), 1 = High (TS02), 2 = Intermediate (R91), 3 = Low (LK07), default = Intermediate (McDS95)
@@ -426,7 +426,7 @@ int main(int argc, char *argv[]) {
 	printf("| Planet mass (Earth masses, min 0.5, max 2)    | %g \n", m_p/mEarth);
 	printf("|        Fe/Mg (0.6 to 1.5, Earth 1.0)          | %g \n", Fe_FeMg);
 	printf("|        Mg/Si (0.5 to 2, Earth 0.95)           | %g \n", Mg_Si);
-	printf("|        FeO/(FeO+Fe) (0 to 0.2, Earth 0.08)    | %g \n", FeO_Fe);
+	printf("|        FeO/(total Fe) (0 to 0.2, Earth 0.08)    | %g \n", FeO_Fe);
 	printf("| Mantle H2O (ppm by mass, Earth 300-1000)      | %g \n", C_OH);
 	printf("| Magma C (ppm by mass, Earth 300-10000)        | %g \n", magmaCmassfrac);
 	printf("| Radionuclides (1 hi, 2 int, 3 lo, def. int)   | %d \n", radionuclides);
@@ -455,10 +455,10 @@ int main(int argc, char *argv[]) {
 	printf("\n");
 
 	// Core mass fraction, based on Fe/Mg and FeO/Fe
-	m_c = m_p * (0.25 + (0.45-0.25)/(1.5-0.6)*(Fe_FeMg-0.6)); // With Fe/FeO = Earth, m_c/m_p = 0.25 for Fe/Mg = 0.6, 0.45 for Fe/Mg = 1.5 (Unterborn and Panero 2019), 0.325 canonical (Fe/Mg = 1). Linear relationship gives m_c/m_p = 0.338 for Fe/Mg = 1 and 0.325 for Fe/Mg = 0.94
+	m_c = m_p * (0.25 + (0.45-0.25)/(1.5-0.6)*(Fe_FeMg-0.6)); // With FeO/(total Fe) = Earth, m_c/m_p = 0.25 for Fe/Mg = 0.6, 0.45 for Fe/Mg = 1.5 (Unterborn and Panero 2019), 0.325 canonical (Fe/Mg = 1). Linear relationship gives m_c/m_p = 0.338 for Fe/Mg = 1 and 0.325 for Fe/Mg = 0.94
 	
-	/* Earth has 6-8% FeO, 33% CMF
-       Mars has 18% FeO, 15-20% CMF. CMF actually closer to 25% and so FeO likely lower (Stahler et al. 2021 Science).
+	/* Earth has 6-8% of Fe as FeO, 33% CMF
+       Mars has 18% of Fe as FeO, 15-20% CMF. CMF actually closer to 25% and so FeO likely lower (Stahler et al. 2021 Science).
        Mercury has no FeO, 70% CMF.
        Little is known about Venus’ core. But CMF (Fe/FeO) can’t be decided by present-day oxidation state which is much more oxidized. So, keep the two independent. 
        (Unterborn et al. 2020 p. 5-31) */
@@ -466,7 +466,7 @@ int main(int argc, char *argv[]) {
 		printf ("ExoCcycleGeo: FeO fraction = %g is not between 0 and 0.15. Adjust accordingly and restart\n", fPx);
 		exit(0);
 	}
-    m_c = (m_c / 0.338) * (0.7 + (0.33-0.7)/0.08*FeO_Fe); // = (m_c / m_c_Earth) * (FeO-based modifier). Linear modifier pegged at Earth and Mercury, this gives Mars 15% CMF for 12% FeO
+    m_c = (m_c / 0.338) * (0.7 + (0.33-0.7)/0.08*FeO_Fe); // = (m_c / m_c_Earth) * (FeO-based modifier). Linear modifier pegged at Earth and Mercury, this gives Mars 15% CMF for 12% Fe as FeO
 	printf("Core mass fraction = %.3g\n", m_c/m_p);
 	
 	// Set planmat core structure layers
@@ -943,7 +943,7 @@ int main(int argc, char *argv[]) {
 	//		else if (Tsurf <= Tfreeze + 15.0) albedo = alb_ice - (Tsurf-Tfreeze)*(alb_ice-alb_def)/15.0;
 	//		else albedo = alb_def; // No strong reason to vary otherwise: insignificant change with land fraction (from 0.28 to 0.3 for L=0 to 0.29), cloud fraction is 0.67. Cloud albedo (assumed 0.4 on avg) or areal fraction could vary, but non intuitively with temp and xH2O
 			xs = fmin(1.0, sqrt(fmax(0.0, 0.6035 + 0.02078*(Tsurf-Tfreeze)))); // Wang and Stone (1980, eq. 3, https://doi.org/10.1175/1520-0469(1980)037%3C0545:EOIAFO%3E2.0.CO;2)
-			albedo = (alb_ice*(1.0-xs) + alb_def*xs) - 0.482*(alb_ice-alb_def)*(xs*(1.0-xs*xs))*0.5;
+			albedo = alb_ice*(1.0-xs) + alb_def*xs - 0.482*(alb_ice-alb_def)*(xs*(1.0-xs*xs))*0.5;
 			printf("Tsurf: %.1f K, Ice line latitude: %.1f degrees, Mean albedo: %.3g, log pCO2: %.2f, DeltaT_GHE: %.1f K\n", Tsurf, asin(xs)*180.0/PI_greek, albedo, psi, DeltaTghe);
 			
 			Teff = pow((1.0-albedo)*S/(4.0*sigStefBoltz),0.25);
@@ -981,11 +981,12 @@ int main(int argc, char *argv[]) {
 		// Update atmosphere
 		//-------------------------------------------------------------------
 
-//		if (realtime <= tstart+2.0*dtime) { // First 2 time steps: re-compute Vatm to avoid it being too influenced by ballpark initial conditions
-			Vatm1 = nAir*R_G*Tsurf/(Psurf*bar2Pa);
-			Tsurf1 = Tsurf;
-//		}
-		Vatm = Vatm1*Tsurf/Tsurf1; // After 2nd time step, keep Vatm constant
+////		if (realtime <= tstart+2.0*dtime) { // First 2 time steps: re-compute Vatm to avoid it being too influenced by ballpark initial conditions
+//			Vatm1 = nAir*R_G*Tsurf/(Psurf*bar2Pa);
+//			Tsurf1 = Tsurf;
+////		}
+//		Vatm = Vatm1*Tsurf/Tsurf1; // After 2nd time step, keep Vatm constant
+		Vatm = nAir*R_G*Tsurf/(Psurf*bar2Pa);
 
 		// If a negative netFC*dtime exceeds xgas*nAir, readjust net C flux and reservoirs.
 		if ((xgas[0]+xgas[1])*nAir + dtime*netFC < 0.0) {
@@ -1029,7 +1030,7 @@ int main(int argc, char *argv[]) {
 			
 //		if (realtime > tstart && Tsurf > Tfreeze+0.01) {
 //		if (Tsurf > Tfreeze+0.01) {
-		if (realtime > tstart && xs > 0.0) {
+		if (realtime > tstart) { // Irrespective of xs because if the planet is fully frozen over, assume that subaqueous and subaerial outgassing, together with gas diffusion through porous sea ice, keep the ocean roughly in equilibrium with the atmosphere
 			printf("Equilibrating ocean and atmosphere... ");
 	
 			// Always force T >= Tfreeze for this calculation, otherwise PHREEQC will not allow it. Assume T=Tfreeze for any exposed ocean on an otherwise ice-covered planet
@@ -1039,6 +1040,8 @@ int main(int argc, char *argv[]) {
 				printf("ExoCcycleGeo: Pressure = %g bar too close to the triple point of H2O, oceans not stable at the surface. Exiting.\n", Psurf);
 				exit(0);
 			}
+			
+			nAir = Psurf*bar2Pa*Asurf/g[NR]/molmass_atm(xgas);
 	
 	//		// If CH4 mixing ratio > 1.0 CO2, organic haze (Haqq-Misra et al. 2008, https://doi.org/10.1089/ast.2007.0197) (really Photochem should be telling ExoCcycleGeo this)
 	//		if (xgas[1] > 1.0*xgas[0]) {

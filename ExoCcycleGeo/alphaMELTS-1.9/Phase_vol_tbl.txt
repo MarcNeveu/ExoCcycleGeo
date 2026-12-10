@@ -1,5 +1,5 @@
 Title: Primitive mantle composition from McDonough & Sun (1995),
 
 Phase Volumes:
-Pressure Temperature mass V liquid_0 
-303.50 1780.96 99.133113 37.140331 37.140331 
+Pressure Temperature mass V liquid_0 olivine_0 spinel_0 
+304.53 1598.48 99.104056 35.471301 20.342214 15.031984 0.097103 

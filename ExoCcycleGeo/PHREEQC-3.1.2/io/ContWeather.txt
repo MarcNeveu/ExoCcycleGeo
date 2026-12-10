@@ -76,8 +76,8 @@ SiO2(am) # Precipitation only, see PK04 for dissolution rates
 
 Albite
 	-formula	NaAlSi3O8		1
-	-m		0.13 # moles                   <------
-	-m0		0.13
+	-m		0.1 # moles                   <------
+	-m0		0.1
 	-tol		1e-8
 Anorthite # Part of input, other part in Bytownite
 	-formula	CaAl2(SiO4)2		1
@@ -91,8 +91,8 @@ Bytownite # Other part of Anorthite input
 	-tol		1e-8
 K-Feldspar
 	-formula	KAlSi3O8		1
-	-m		4.2e-3 # moles                   <------
-	-m0		4.2e-3
+	-m		4e-3 # moles                   <------
+	-m0		4e-3
 	-tol		1e-8
 
 # --- Feldspathoids ---
@@ -107,13 +107,13 @@ Nepheline
 
 Forsterite
 	-formula	Mg2SiO4			1
-	-m		0.11 # moles                   <------
-	-m0		0.11
+	-m		5.5e-2 # moles                   <------
+	-m0		5.5e-2
 	-tol		1e-8
 Fayalite
 	-formula	Fe2SiO4			1
-	-m		0.105 # moles                   <------
-	-m0		0.105
+	-m		9.5e-2 # moles                   <------
+	-m0		9.5e-2
 	-tol		1e-8
 
 # --- Garnet ---
@@ -164,8 +164,8 @@ Diopside
 	-tol		1e-8
 Enstatite
 	-formula	MgSiO3			1
-	-m		2.5e-1 # moles                   <------
-	-m0		2.5e-1
+	-m		3.1e-1 # moles                   <------
+	-m0		3.1e-1
 	-tol		1e-8
 Jadeite
 	-formula	NaAl(SiO3)2		1
@@ -174,8 +174,8 @@ Jadeite
 	-tol		1e-8
 Wollastonite
 	-formula	CaSiO3			1
-	-m		1.7e-1 # moles                   <------
-	-m0		1.7e-1
+	-m		1.5e-1 # moles                   <------
+	-m0		1.5e-1
 	-tol		1e-8
 
 # --- Amphiboles ---
@@ -358,8 +358,8 @@ Pyrrhotite
 	-tol		1e-8
 Halite
 	-formula	NaCl		1
-	-m		0
-	-m0		0
+	-m		0.022                       <------
+	-m0		0.022
 	-tol		1e-8
 
 #-steps	6.32e8 in 400 steps # 20 years
@@ -380,7 +380,7 @@ SOLUTION 1 Rainwater
 	Ntg		1.0 Ntg(g) -0.108
 	N(-3)		1.0 NH3(g) -20
 	O(0)		1.0 O2(g) -0.7
-	S		95.0e-6 as SO4-2
+	S		250e-6 as SO4-2
 
 SELECTED_OUTPUT
 

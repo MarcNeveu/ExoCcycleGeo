@@ -1,25 +1,28 @@
-EQUILIBRIUM_PHASES 1 Fresh seafloor crust, input volume 5.81e-3 m3 (mass 18.93 kg, density 3258 kg/m3) <-- 1st number is ExoCcycleGeo input
+EQUILIBRIUM_PHASES 1 Fresh seafloor crust, input volume 4.46e-3 m3 (mass 13.20 kg, density 2962 kg/m3) <-- 1st number is ExoCcycleGeo input
 
 #Composition from alphamelts plus some level of inheritance?
 #				sat ind	mol
 #garnet_0:
-	Grossular       		0	15	# Ca3Al2(SiO4)3
+	Grossular       	0	0	# Ca3Al2(SiO4)3
 	Andradite  		0	0	# Ca3Fe2(SiO4)3
 #clinopyroxene_0+clinopyroxene_1
 	Diopside         	0	0	# CaMgSi2O6
-	Enstatite        	0	43	# MgSiO3
-	Ferrosilite      	0	21	# FeSiO3
-	Jadeite         		0	3	# NaAl(SiO3)2
+	Enstatite        	0	11	# MgSiO3
+	Ferrosilite      	0	9	# FeSiO3
+	Jadeite         	0	0	# NaAl(SiO3)2
 	Na2SiO3			0	0	# Na2SiO3
-	Wollastonite		0	0	# CaSiO3
+	Wollastonite		0	12	# CaSiO3
+#olivine
+  	Forsterite		0	9	# Mg2SiO4
+  	Fayalite       		0	3	# Fe2SiO4
 #feldspar_0 
-	Albite        		0	17	# NaAlSi3O8
+	Albite        		0	11	# NaAlSi3O8
 	Albite_high  		0	0	# NaAlSi3O8
 	Albite_low 		0	0	# NaAlSi3O8
-	Anorthite       		0	0	# CaAl2(SiO4)2
-	K-Feldspar      		0	0.08	# KAlSi3O8
+	Anorthite       	0	16	# CaAl2(SiO4)2
+	K-Feldspar      	0	0.055	# KAlSi3O8
 #spinel_0
-	Spinel			0	0.04	# Al2MgO4
+	Spinel			0	2	# Al2MgO4
 #whitlockite
 #apatite
 	Hydroxyapatite		0	0	# Ca5(OH)(PO4)3
@@ -88,7 +91,6 @@ EQUILIBRIUM_PHASES 1 Fresh seafloor crust, input volume 5.81e-3 m3 (mass 18.93 k
   Epidote          		0	0	# Ca2FeAl2Si3O12OH
   Epidote-ord      		0	0	# FeCa2Al2(OH)(SiO4)3
   Ettringite     		0	0	# Ca6Al2(SO4)3(OH)12:26H2O
-  Fayalite       		0	0	# Fe2SiO4
   Fe               		0	0	# Fe
   Fe(OH)2         		0	0	# Fe(OH)2
   Fe(OH)3         		0	0	# Fe(OH)3
@@ -98,7 +100,6 @@ EQUILIBRIUM_PHASES 1 Fresh seafloor crust, input volume 5.81e-3 m3 (mass 18.93 k
   Ferrite-Dicalcium 		0	0	# Ca2Fe2O5
   Ferrite-Mg       		0	0	# MgFe2O4
   FeSO4          		0	0	# FeSO4
-  Forsterite			0	0	# Mg2SiO4
   Foshagite        		0	0	# Ca4Si3O9(OH)2:0.5H2O
   Gehlenite       		0	0	# Ca2Al2SiO7
   Gibbsite         		0	0	# Al(OH)3
