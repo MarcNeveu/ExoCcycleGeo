@@ -96,7 +96,7 @@ int main(int argc, char *argv[]) {
 //	int islope = 0;                    // Actual numbers of data points used for averaging melt fraction slope in the mantle
 
 //	double slope = 0.0;                // Average melt fraction slope in the mantle (bar-1)
-	double meltfrac = 0.0;             // Melt fraction extrapolated at higher pressures than MELTS can handle
+//	double meltfrac = 0.0;             // Melt fraction extrapolated at higher pressures than MELTS can handle
 
 	double realtime = 0.0;             // Real time since birth of planetary system (s)
 
@@ -172,13 +172,14 @@ int main(int argc, char *argv[]) {
 	double alb_ice = 0.65;             // Average albedo of ice-covered regions
 	double alb_def = 0.3;              // Average albedo of ice-free regions
 	double xs = 0.0;                   // Sine of latitude of ice sheet edge (Wang and Stone 1980, https://doi.org/10.1175/1520-0469(1980)037%3C0545:EOIAFO%3E2.0.CO;2)
-	double TGHEparam = 0.0;            // Temperature used in greenhouse effect parameterization, = max(Tsurf, Tfreeze)
+//	double TGHEparam = 0.0;            // Temperature used in greenhouse effect parameterization, = max(Tsurf, Tfreeze)
 	double Teff = 0.0;                 // Effective temperature (K)
 	double DeltaTghe = 0.0;            // Temperature increase over effective temperature due to greenhouse effect (K)
 	double psi = 0.0;                  // log10(pCO2) (bar)
-	double Vatm1 = 0.0;                // Initial atmospheric volume (m3), determined at second time step to avoid skew of starting values
-	double Tsurf1 = 0.0;               // Surface temperature used to determine Vatm1 (K)
+//	double Vatm1 = 0.0;                // Initial atmospheric volume (m3), determined at second time step to avoid skew of starting values
+//	double Tsurf1 = 0.0;               // Surface temperature used to determine Vatm1 (K)
 	double Vatm = 0.0;                 // Atmospheric volume (m3)
+	double PhotoLoss = 0.0;            // Rate of methane photolysis (mol s-1)
 
 	// Quantities to be computed by thermal/geodynamic model
 	int staglid = 1;                   // 1 if stagnant-lid, 0 if mobile-lid
@@ -403,7 +404,7 @@ int main(int argc, char *argv[]) {
     xgas[4] = input[i]; i++;             // H2O mixing ratio
 
 	printf("\n");
-	printf("ExoCcycleGeo v26.11\n");
+	printf("ExoCcycleGeo v26.12\n");
 	printf("Copyright (C) 2017-2026 Marc Neveu (marc.f.neveu@nasa.gov)\n\n"       );
 	printf("This program is free software: you can redistribute it and/or\n"      );
 	printf("modify it under the terms of the GNU General Public License as\n"     );
@@ -798,7 +799,7 @@ int main(int argc, char *argv[]) {
 	}
 	else { // Recover where simulation left off
 		printf("Recovering previous output from PHREEQC-3.1.2/io/OceanDiss.txtExec.txt...\n");
-		int line_no = 0;
+//		int line_no = 0;
 		int line_length = 300;
 		char line[line_length];
 		char buffer[30]; buffer[0] = '\0';
@@ -810,7 +811,7 @@ int main(int argc, char *argv[]) {
 		if (fout == NULL) printf("ExoCcycleGeo: Error opening %s output file.\n",title);
 		else {
 			while (fgets(line, line_length, fout)) {
-				line_no++;
+//				line_no++;
 				if (line[1] == 'p' && line[2] == 'H') {
 					for (i=0;i<10;i++) buffer[i] = line[i+7];
 					pH = strtod((const char*)buffer, NULL); buffer[0] = '\0'; printf("pH \t %g\n", pH);
@@ -894,15 +895,15 @@ int main(int argc, char *argv[]) {
 		fout = fopen(title,"r");
 		if (fout == NULL) printf("ExoCcycleGeo: Error opening %s output file.\n",title);
 		else {
-			int scan = 0;
-			i = 0;
-			while (fgets(line, line_length, fout)) { // Divert realtime to tstart and Tmantle, all fluxes, and total N to dtime since dtime will be reset momentarily
-				fgets(line, 1, fout);
-				scan = fscanf(fout, "%lg %lg %lg %lg %lg %lg %lg %lg %lg %lg %lg %lg %lg",
-						&tstart, &dtime, &RCmantle, &RCatm, &RCocean, &RCatmoc, &RCatmoc, &dtime, &dtime, &dtime, &dtime, &dtime, &RCorg);
-//				if (scan != 1) printf("tail(): Error scanning %s output file at entry i = %d\n", title, i);
-				i++;
-			}
+//			int scan = 0;
+//			i = 0;
+//			while (fgets(line, line_length, fout)) { // Divert realtime to tstart and Tmantle, all fluxes, and total N to dtime since dtime will be reset momentarily
+//				fgets(line, 1, fout);
+//				scan = fscanf(fout, "%lg %lg %lg %lg %lg %lg %lg %lg %lg %lg %lg %lg %lg",
+//						&tstart, &dtime, &RCmantle, &RCatm, &RCocean, &RCatmoc, &RCatmoc, &dtime, &dtime, &dtime, &dtime, &dtime, &RCorg);
+////				if (scan != 1) printf("tail(): Error scanning %s output file at entry i = %d\n", title, i);
+//				i++;
+//			}
 			printf("RCmantle \t %g\n", RCmantle);
 			printf("Tmantle \t %g\n", Tmantle);
 			printf("netFC \t %g\n", netFC);
@@ -1022,6 +1023,21 @@ int main(int argc, char *argv[]) {
 		if (Psurf < 0.01) {
 			printf("ExoCcycleGeo: Pressure = %g bar too close to the triple point of H2O, oceans not stable at the surface. Exiting.\n", Psurf);
 			exit(0);
+		}
+		
+		// CH4 photolysis, product is CO2 (Catling et al. 2001, https://doi.org/10.1126/science.1061976) unless C/O ratio is near 1 (Trainer et al. 2006, https://doi.org/10.1073/pnas.0608561103)
+		PhotoLoss = 7.0e10/pow(1.523,2.0)/nAvo*(Asurf*1.0e4); // Wordsworth et al. (2017) as cited in Ramirez & Kaltenegger (2018, doi 10.3847/1538-4357/aab8fa): 5-9e10 molecules/cm2/s at Mars semimajor axis (1.523 AU)
+		PhotoLoss = PhotoLoss * pow(realtime/Gyr2sec/4.56, -1.21+121.5/200.0); // Time evolution of solar flux (Claire et al. 2012, Fig. 3a and eq. 1,2, doi 10.1088/0004-637X/757/1/95) at Lyman-alpha wavelength most relevant to CH4 photolysis (Romanzin et al. 2005, https://doi.org/10.1016/j.asr.2005.03.079)
+		printf("Methane photolysis rate = %g mol s-1\n", PhotoLoss);
+		//PhotoLoss = PhotoLoss * S/S0;
+		if (xgas[1]*nAir >= PhotoLoss*dtime) {
+			xgas[1] = xgas[1] - PhotoLoss*dtime/nAir;
+			xgas[0] = xgas[0] + PhotoLoss*dtime/nAir;
+		}
+		else {
+			printf("Methane fully photolyzed\n");
+			xgas[0] = xgas[0] + xgas[1];
+			xgas[1] = 0.0;
 		}
 
 		//-------------------------------------------------------------------

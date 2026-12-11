@@ -1,9 +1,8 @@
 Title: Primitive mantle composition from McDonough & Sun (1995),
 
-Pressure 304.53 Temperature 1598.48 
-Partition 99.104056 
-Bulk 99.104056 
-Liquid 51.818971 
-Solid 47.285085 
-olivine_0 46.868605 
-spinel_0 0.416481 
+Pressure 304.53 Temperature 1727.31 
+Partition 99.124815 
+Bulk 99.124815 
+Liquid 80.730262 
+Solid 18.394553 
+olivine_0 18.394553 

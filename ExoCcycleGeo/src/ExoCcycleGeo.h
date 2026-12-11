@@ -35,6 +35,7 @@
 #define PI_greek 3.14159265358979323846
 #define G 6.67e-11                      // Gravitational constant (SI)
 #define R_G 8.314                       // Universal gas constant, same number of decimal places as in PHREEQC (J mol-1 K-1)
+#define nAvo 6.02214076e23              // Avogadro constant
 #define sigStefBoltz 5.6704e-8          // Stefan-Boltzmann constant (W m-2 K-4)
 #define rEarth 6371000.0                // Earth radius (m)
 #define mEarth 6.0e24                   // Earth mass (kg)

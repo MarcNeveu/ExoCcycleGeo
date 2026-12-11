@@ -363,7 +363,7 @@ Halite
 	-tol		1e-8
 
 #-steps	6.32e8 in 400 steps # 20 years
--steps	1.523e+08 in 1000 steps
+-steps	8.47053e+07 in 1000 steps
 -cvode	true
 
 INCREMENTAL_REACTIONS true
@@ -372,13 +372,13 @@ SOLUTION 1 Rainwater
 
 	pH 	 	7 charge
 	temp 	 	0.01
-	pressure 	2.11364
-	-water 	 	194.666
+	pressure 	0.425414
+	-water 	 	219.367
 	-units		mol/kgw
-	C(4) 		0.567325 mol/kgw	CO2(g) 	-2.99383
-	C(-4) 		0.00443652 mol/kgw	CH4(g) 	0.235037
-	Ntg 		0.000329881 mol/kgw	Ntg(g) 	-0.409291
-	N(-3)		1.0 NH3(g) -20
+	C(4) 		0.210699 mol/kgw	CO2(g) 	-1.53996
+	C(-4) 		1.53388e-13 mol/kgw	CH4(g) 	-10.2262
+	Ntg 		0.000379829 mol/kgw	Ntg(g) 	-0.407153
+#	N(-3)		1.0 NH3(g) -20
 	O(0) 		0 mol/kgw
 	S		250e-6 as SO4-2
 
