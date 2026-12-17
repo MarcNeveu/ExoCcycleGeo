@@ -1558,6 +1558,10 @@ int main(int argc, char *argv[]) {
 		//-------------------------------------------------------------------
 
 		FCcontW = 0.0;
+		for (i=0;i<kinsteps;i++) {
+			for (j=0;j<nvarKin;j++) xriver[i][j] = 0.0;
+		}
+		Mriver = 0.0;
 //		if (Tsurf > Tfreeze+0.01 && realtime > tstart && realtime <= tend) {
 		if (realtime > tstart && realtime <= tend) {
 			// Analytical calculation from Edson et al. (2012) Eq. 1; Abbot et al. (2012) Eq. 2
@@ -1568,10 +1572,6 @@ int main(int argc, char *argv[]) {
 
 		    kintime = 1.01*tResLand; // Total time of kinetic simulation
 		    iResTime = floor(tResLand / kintime * (double)kinsteps); // Index in xriver corresponding to output at riverResTime;
-
-			for (i=0;i<kinsteps;i++) {
-				for (j=0;j<nvarKin;j++) xriver[i][j] = 0.0;
-			}
 
 			runoff = runoff0*pow(1.025,Tsurf-Tsurf0); // 2.5% increase in global mean precipitation per K of temperature increase (Allen and Ingram 2002, Trenberth et al. 2005, Pendergrass 2020)
 			WRcontW = 5000.0*runoff/runoff_Earth;
@@ -1638,7 +1638,7 @@ int main(int argc, char *argv[]) {
 
 		FCseafsubd = 0.0;
 //		if (Tsurf > Tfreeze+0.01 && realtime > tstart && realtime <= tend) {
-		if (Mriver > 0.0 && realtime > tstart && realtime <= tend) {
+		if (realtime > tstart && realtime <= tend) {
 
 			mix = Mocean/Mriver;
 

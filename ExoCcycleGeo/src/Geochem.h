@@ -199,13 +199,18 @@ int AqueousChem (char path[1024], char filename[64], double T, double *P, double
 
 			AccumulateLine(phreeqc, "TITLE Seafloor weathering\n");
 			AccumulateLine(phreeqc, "USE solution 5");
+			
+			// Comment out if using max(Tfreeze, Tsurf) instead of hydrothermal temperature
+			AccumulateLine(phreeqc, "REACTION_TEMPERATURE 1");
+			sprintf(seafPressure, "\t %g", T+200.0-Kelvin); // Hydrothermal
+			AccumulateLine(phreeqc, seafPressure);
 
 			infile[0] = '\0';
 			strncat(infile,dbase,strlen(dbase)-19);
 			strcat(infile, "io/Seafloor_platetect.txt");
 
 			FILE *fin = fopen (infile,"r"); 	// Open input file
-			if (fin == NULL) printf("WritePHREEQCInput: Missing input file. Path: %s\n", infile);
+			if (fin == NULL) printf("AqueousChem: Missing input file. Path: %s\n", infile);
 
 			while (fgets(line, line_length, fin)) {
 				line_no++;
@@ -234,6 +239,12 @@ int AqueousChem (char path[1024], char filename[64], double T, double *P, double
 			AccumulateLine(phreeqc, "REACTION_PRESSURE 2");
 			sprintf(seafPressure, "\t %g", (*P)/1.01325); // Back to Psurf, PHREEQC uses atm, not bar
 			AccumulateLine(phreeqc, seafPressure);
+			
+			// Comment out if using max(Tfreeze, Tsurf) instead of hydrothermal temperature
+			AccumulateLine(phreeqc, "REACTION_TEMPERATURE 2");
+			sprintf(seafPressure, "\t %g", T-Kelvin); // Back to surface temp
+			AccumulateLine(phreeqc, seafPressure);
+			
 			AccumulateLine(phreeqc, "MIX\n");
 			                               //   Contribution       * New mass to match sol 5 / Old mass
 			sprintf(mass_w_str, "\t 4 %g\n", (1.0-dtime/tcirc)     * mass_w_seaf             / ((*mass_w)/nAir0)/((*mass_w)/nAir0));
